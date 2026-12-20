@@ -1,21 +1,51 @@
+// const http = require("node:http");
+// const server = http.createServer((req,res) =>{
+//     if (req.url === "/"){
+//         res.statusCode = 200;
+//         res.end("welcome to the home");
+//     } else if(req.url === "/about"){
+//         res.statusCode = 200;
+//         res.end("welcome to the about page");
+//     } else if(req.url === "/contact"){
+//         res.statusCode = 200;
+//         res.end("welcome to the contact page");
+//     }else{
+//         res.statusCode = 404;
+//         res.end("404 - page not found");
+//     }
+// });
+// server.listen(3000,()=>{
+//     console.log(process.env.PORT);
+//     console.log(process.env.APP_NAME);
+//     console.log("Server running on port 3000")
+// });
+
 const http = require("node:http");
-const server = http.createServer((req,res) =>{
+const fs = require("node:fs");
+
+const server = http.createServer((req,res) => {
+    let filePath = "";
     if (req.url === "/"){
-        res.statusCode = 200;
-        res.end("welcome to the home");
-    } else if(req.url === "/about"){
-        res.statusCode = 200;
-        res.end("welcome to the about page");
-    } else if(req.url === "/contact"){
-        res.statusCode = 200;
-        res.end("welcome to the contact page");
+        filePath = "./pages/index.html";
+    }else if (req.url === "/about"){
+        filePath = "./pages/about.html";
+    }else if(req.url ==="/contact"){
+        filePath = "./pages/contact.html";
     }else{
-        res.statusCode = 404;
-        res.end("404 - page not found");
+        filePath = "./pages/404.html";
+        res.statusCode=404;
     }
-});
-server.listen(3000,()=>{
-    console.log(process.env.PORT);
-    console.log(process.env.APP_NAME);
-    console.log("Server running on port 3000")
-});
+    fs.readFile(filePath,(err,data)=>{
+        if(err){
+            res.statusCode = 500;
+            res.end("Internal Server Error");
+            return;
+        }
+        res.setHeader("content-Type","text/html");
+        res.end(data);
+    });
+   
+})
+ server.listen(3000,() => {
+        console.log("server running at http://localhost:3000");
+    });
