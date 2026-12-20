@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Northline</title>
+<meta name="description" content="A simple Node.js site that is easy to build on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--surface:#fff;--ink:#14213d;--muted:#5b6785;--line:#d5dcea;--accent:#2f5bff;--sun:#ffc857;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1730;--surface:#17224a;--ink:#eaf0ff;--muted:#9fb0d9;--line:#2a3869;--accent:#7a99ff;--sun:#ffc857;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,92%);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:.4rem;align-items:center;list-style:none;padding:0}
+.links a{text-decoration:none;padding:.45rem .9rem;border-radius:99px;font-weight:500;color:var(--muted)}
+.links a:hover,.links a[aria-current=page]{background:var(--surface);color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);width:2.4rem;height:2.4rem;border-radius:50%}
+.menu{display:none}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:.85rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:.5rem}
+main{flex:1}
+.hero{padding:clamp(3rem,10vw,7rem) 0 3rem}
+.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);max-width:14ch;font-weight:800}
+.hero h1 mark{background:linear-gradient(transparent 60%,var(--sun) 60%);color:inherit}
+.hero p{max-width:52ch;color:var(--muted);font-size:1.15rem;margin:1.4rem 0 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;padding:2rem 0 4rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.card h3{font-size:1.3rem;margin-bottom:.5rem}
+.card p{color:var(--muted)}
+.card .dot{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--sun);display:grid;place-items:center;font-size:1.3rem;margin-bottom:1rem}
+.page{padding:clamp(2.5rem,7vw,5rem) 0 4rem}
+.page h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:1rem}
+.lead{color:var(--muted);font-size:1.15rem;max-width:58ch}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
+.stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem}
+.stats b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem}
+.stats span{color:var(--muted)}
+form{display:grid;gap:1rem}
+label{font-weight:600;font-size:.95rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:.35rem}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.err{color:#d6336c;font-size:.85rem;min-height:1.1rem;display:block}
+.toast{display:none;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:1rem;margin-top:1rem}
+.toast.show{display:block}
+.lost{min-height:70vh;display:grid;place-content:center;text-align:center;gap:1rem}
+.lost h1{font-size:clamp(6rem,24vw,14rem);font-weight:800;color:var(--accent)}
+.lost h1 i{font-style:normal;display:inline-block;transition:transform .3s}
+.lost h1 i:hover{transform:rotate(-12deg) scale(1.1)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+@media(max-width:760px){
+.menu{display:grid;place-items:center}
+.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem;display:none}
+.links.open{display:flex}
+.split{grid-template-columns:1fr;gap:2rem}
+.btn.ghost{margin:.6rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/">North<span>line</span></a>
+<ul class="links" id="links">
+<li><a href="/index.html" aria-current="page">Home</a></li>
+<li><a href="/about.html" >About</a></li>
+<li><a href="/contact.html" >Contact</a></li>
+</ul>
+<div style="display:flex;gap:.5rem">
+<button class="icon-btn" id="theme" aria-label="Toggle dark mode"></button>
+<button class="icon-btn menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+</div>
+</nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>Small sites, built <mark>well</mark>.</h1>
+<p>Northline is a clean starting point for your Node.js project. Swap in your own words, colours and pages, and keep what works.</p>
+<a class="btn" href="/contact.html">Get in touch</a><a class="btn ghost" href="/about.html">About us</a>
+</div></section>
+<div class="wrap"><div class="grid">
+<article class="card"><div class="dot">⚡</div><h3>Fast to load</h3><p>One file per page. No frameworks, no build step, nothing to wait for.</p></article>
+<article class="card"><div class="dot">📱</div><h3>Works on any screen</h3><p>The layout adapts from a phone to a wide monitor without extra work.</p></article>
+<article class="card"><div class="dot">🌗</div><h3>Light and dark</h3><p>It follows your device setting, and the toggle remembers your choice.</p></article>
+</div></div>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> Northline</span><span>Built with Node.js</span></div></footer>
+<script>
+const root=document.documentElement;
+const saved=localStorage.getItem('theme');
+if(saved)root.dataset.theme=saved;
+else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
+const themeBtn=document.getElementById('theme');
+const paint=()=>themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';
+paint();
+themeBtn.addEventListener('click',()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  localStorage.setItem('theme',root.dataset.theme);paint();
+});
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>{
+  const open=links.classList.toggle('open');
+  menu.setAttribute('aria-expanded',open);
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+</script>
+</body>
+</html>
