@@ -3,119 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home · Northline</title>
-<meta name="description" content="A simple Node.js site that is easy to build on.">
+<title>Build together · Hack Mafia</title>
+<meta name="description" content="Hack Mafia: a crew of Nigerian programmers, AI engineers and roboticists from the University of Ibadan and the University of Lagos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f7;--surface:#fff;--ink:#14213d;--muted:#5b6785;--line:#d5dcea;--accent:#2f5bff;--sun:#ffc857;color-scheme:light}
-:root[data-theme=dark]{--bg:#0f1730;--surface:#17224a;--ink:#eaf0ff;--muted:#9fb0d9;--line:#2a3869;--accent:#7a99ff;--sun:#ffc857;color-scheme:dark}
+:root{--bg:#fff;--soft:#f7f4f4;--ink:#0a0a0a;--muted:#5f5a5c;--line:#ece6e7;--red:#e11d2e;--red2:#ff4d4d;--deep:#8f0a17;--redgrad:linear-gradient(135deg,#ff4d4d 0%,#e11d2e 50%,#8f0a17 100%)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Unbounded',system-ui,sans-serif;line-height:1.1;letter-spacing:-.03em}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1080px,92%);margin-inline:auto}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0}
-.logo{font-weight:800;font-size:1.4rem;text-decoration:none}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:.4rem;align-items:center;list-style:none;padding:0}
-.links a{text-decoration:none;padding:.45rem .9rem;border-radius:99px;font-weight:500;color:var(--muted)}
-.links a:hover,.links a[aria-current=page]{background:var(--surface);color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:#ffffffd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);animation:drop .6s ease both}
+@keyframes drop{from{transform:translateY(-100%)}}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.1rem;text-decoration:none}
+.mark{width:2.2rem;color:var(--red);transition:transform .4s}
+.logo:hover .mark{transform:rotate(-14deg) scale(1.1)}
+.links{display:flex;gap:.3rem;list-style:none;padding:0;align-items:center}
+.links a{text-decoration:none;padding:.45rem .9rem;border-radius:99px;font-weight:500;color:var(--muted);transition:.2s}
+.links a:hover,.links a[aria-current=page]{color:var(--ink);background:var(--soft)}
+.links a.cta{background:var(--redgrad);color:#fff;font-weight:700}
+.links a.cta:hover{box-shadow:0 6px 20px #e11d2e55}
 button{font:inherit;cursor:pointer}
-.icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);width:2.4rem;height:2.4rem;border-radius:50%}
-.menu{display:none}
-.btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:.85rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
+.menu{display:none;background:var(--soft);border:1px solid var(--line);color:var(--ink);width:2.4rem;height:2.4rem;border-radius:50%;place-items:center}
+.btn{position:relative;overflow:hidden;display:inline-block;background:var(--redgrad);background-size:140% 140%;color:#fff;border:0;padding:.9rem 1.7rem;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff66 50%,transparent 70%);transform:translateX(-120%)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #e11d2e55}
+.btn:hover::after{transform:translateX(120%);transition:transform .7s}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);margin-left:.5rem}
+.btn.ghost:hover{background:var(--ink);color:#fff;box-shadow:none}
 main{flex:1}
-.hero{padding:clamp(3rem,10vw,7rem) 0 3rem}
-.hero h1{font-size:clamp(2.6rem,8vw,5.6rem);max-width:14ch;font-weight:800}
-.hero h1 mark{background:linear-gradient(transparent 60%,var(--sun) 60%);color:inherit}
-.hero p{max-width:52ch;color:var(--muted);font-size:1.15rem;margin:1.4rem 0 2rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;padding:2rem 0 4rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
-.card h3{font-size:1.3rem;margin-bottom:.5rem}
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:clamp(2.5rem,8vw,6rem) 0}
+.hero>*{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+.hero::before{width:480px;height:480px;right:-120px;top:-60px;background:radial-gradient(circle,#ff4d4d99,#e11d2e33 60%,transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+.hero::after{width:360px;height:360px;left:-140px;bottom:-80px;background:radial-gradient(circle,#0a0a0a22,transparent 70%);animation:drift 15s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-50px,40px) scale(1.15)}}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;animation:rise .9s .1s both}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#e11d2e,#ff6a3d,#8f0a17,#e11d2e);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.hero p{max-width:50ch;color:var(--muted);font-size:1.1rem;margin:1.3rem 0 2rem;animation:rise .9s .3s both}
+.hero .btn{animation:rise .9s .5s both}
+.art{width:100%;height:auto;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(1.5deg)}}
+.art .ring{stroke-dasharray:6 10;animation:dash 18s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-320}}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem;animation:rise .9s .7s both}
+.tags span{border:1px solid var(--line);background:var(--soft);padding:.3rem .8rem;border-radius:99px;font-size:.9rem;color:var(--muted)}
+.ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;border-radius:99px;margin:1rem 0 4rem;padding:.8rem 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 28s linear infinite;font-family:'Unbounded',sans-serif;font-size:.85rem}
+.ticker b{color:var(--red2);margin:0 1.2rem}
+@keyframes tick{to{transform:translateX(-100%)}}
+h2.title{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;padding-bottom:4rem}
+.card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:6px 22px 6px 22px;padding:1.6rem;transition:transform .3s,box-shadow .3s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--redgrad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px #e11d2e22}
+.card:hover::before{transform:scaleX(1)}
+.card svg{width:3.2rem;height:3.2rem;margin-bottom:1rem;color:var(--red);transition:transform .4s}
+.card:hover svg{transform:rotate(-8deg) scale(1.12)}
+.card h3{font-size:1.15rem;margin-bottom:.6rem}
 .card p{color:var(--muted)}
-.card .dot{width:2.6rem;height:2.6rem;border-radius:12px;background:var(--sun);display:grid;place-items:center;font-size:1.3rem;margin-bottom:1rem}
-.page{padding:clamp(2.5rem,7vw,5rem) 0 4rem}
-.page h1{font-size:clamp(2.2rem,6vw,4rem);margin-bottom:1rem}
-.lead{color:var(--muted);font-size:1.15rem;max-width:58ch}
+.cities{background:linear-gradient(135deg,#0a0a0a 0%,#2b060b 55%,#8f0a17 130%);background-size:160% 160%;animation:flow2 10s ease-in-out infinite alternate;border-radius:22px;padding:1.5rem;margin-bottom:4rem;color:#fff}
+@keyframes flow2{to{background-position:100% 100%}}
+.cities p{color:#d8cfd1;text-align:center;margin-top:.5rem}
+.page{position:relative;padding:clamp(2.5rem,7vw,5rem) 0 4rem}
+.page::before{content:"";position:absolute;right:-80px;top:-40px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#ff4d4d55,transparent 70%);filter:blur(50px);animation:drift 12s ease-in-out infinite alternate;pointer-events:none}
+.page>*{position:relative}
+.page h1{font-size:clamp(2rem,6vw,3.6rem);margin-bottom:1rem;max-width:16ch;animation:rise .8s both}
+.page .lead{animation:rise .8s .2s both}
+.lead{color:var(--muted);font-size:1.1rem;max-width:58ch}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2.5rem}
-.stats{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem}
-.stats b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem}
-.stats span{color:var(--muted)}
+.split h2{font-size:1.5rem;margin-bottom:.8rem}
+.rules{list-style:none;padding:0;display:grid;gap:.8rem}
+.rules li{border-left:4px solid var(--red);padding:.3rem 0 .3rem 1rem;color:var(--muted);background:linear-gradient(90deg,#e11d2e0d,transparent);transition:transform .25s}
+.rules li:hover{transform:translateX(8px)}
+.rules b{color:var(--ink)}
 form{display:grid;gap:1rem}
 label{font-weight:600;font-size:.95rem}
-input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin-top:.35rem}
-input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.err{color:#d6336c;font-size:.85rem;min-height:1.1rem;display:block}
-.toast{display:none;background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:1rem;margin-top:1rem}
-.toast.show{display:block}
-.lost{min-height:70vh;display:grid;place-content:center;text-align:center;gap:1rem}
-.lost h1{font-size:clamp(6rem,24vw,14rem);font-weight:800;color:var(--accent)}
-.lost h1 i{font-style:normal;display:inline-block;transition:transform .3s}
-.lost h1 i:hover{transform:rotate(-12deg) scale(1.1)}
-footer{border-top:1px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #ddd4d6;border-radius:12px;padding:.8rem 1rem;margin-top:.35rem;transition:.2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px #e11d2e22}
+.err{color:var(--red);font-size:.85rem;min-height:1.1rem;display:block}
+.toast{display:none;background:var(--ink);color:#fff;border-radius:12px;padding:1rem}
+.toast.show{display:block;animation:rise .5s both}
+.lost{min-height:70vh;display:grid;place-content:center;text-align:center;gap:1rem;justify-items:center}
+.lost h1{font-size:clamp(5rem,22vw,12rem);font-weight:800;background:linear-gradient(135deg,#ff4d4d,#e11d2e 40%,#0a0a0a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:float 5s ease-in-out infinite}
+.lost .mark{width:6rem;color:var(--ink);animation:float 4s ease-in-out infinite}
+footer{background:var(--ink);color:#bdb4b6;padding:1.5rem 0;font-size:.95rem;border-top:4px solid var(--red)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.js-r{opacity:0;transform:translateY(28px)}
+.js-r.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
 @media(max-width:760px){
-.menu{display:grid;place-items:center}
-.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:1rem;display:none}
+.menu{display:grid}
+.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:1rem;display:none}
 .links.open{display:flex}
-.split{grid-template-columns:1fr;gap:2rem}
+.hero,.split{grid-template-columns:1fr;gap:2rem}
 .btn.ghost{margin:.6rem 0 0}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js-r{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
-<a class="logo" href="/">North<span>line</span></a>
+<a class="logo" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="41" rx="29" ry="8" fill="currentColor"/><path d="M15 38C15 20 23 12 32 12s17 8 17 26z" fill="currentColor"/><path d="M15 33h34" stroke="#ffffff" stroke-width="4"/><circle cx="32" cy="22" r="2.5" fill="#ffffff"/></svg>Hack Mafia</a>
 <ul class="links" id="links">
 <li><a href="/index.html" aria-current="page">Home</a></li>
 <li><a href="/about.html" >About</a></li>
-<li><a href="/contact.html" >Contact</a></li>
+<li><a class="cta" href="/contact.html">Join us</a></li>
 </ul>
-<div style="display:flex;gap:.5rem">
-<button class="icon-btn" id="theme" aria-label="Toggle dark mode"></button>
-<button class="icon-btn menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
-</div>
+<button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
 </nav></div></header>
 <main>
-<section class="hero"><div class="wrap">
-<h1>Small sites, built <mark>well</mark>.</h1>
-<p>Northline is a clean starting point for your Node.js project. Swap in your own words, colours and pages, and keep what works.</p>
-<a class="btn" href="/contact.html">Get in touch</a><a class="btn ghost" href="/about.html">About us</a>
-</div></section>
-<div class="wrap"><div class="grid">
-<article class="card"><div class="dot">⚡</div><h3>Fast to load</h3><p>One file per page. No frameworks, no build step, nothing to wait for.</p></article>
-<article class="card"><div class="dot">📱</div><h3>Works on any screen</h3><p>The layout adapts from a phone to a wide monitor without extra work.</p></article>
-<article class="card"><div class="dot">🌗</div><h3>Light and dark</h3><p>It follows your device setting, and the toggle remembers your choice.</p></article>
-</div></div>
+<div class="wrap">
+<section class="hero">
+<div>
+<h1>We don't wait for permission. We <em>build</em>.</h1>
+<p>Hack Mafia is a crew of programmers, AI engineers and roboticists from the University of Ibadan and the University of Lagos. We build real things, together, and we ship them.</p>
+<a class="btn" href="/contact.html">Join the mafia</a><a class="btn ghost" href="/about.html">Who we are</a>
+<div class="tags"><span>University of Ibadan</span><span>University of Lagos</span><span>Nigeria</span></div>
+</div>
+<svg class="art" viewBox="0 0 400 400" role="img" aria-label="A fedora inside glowing hexagon rings connected by circuit lines">
+<g fill="none" stroke="#e11d2e">
+<polygon class="ring" points="350,200 275,330 125,330 50,200 125,70 275,70" stroke-width="2" opacity=".6"/>
+<polygon points="300,200 250,287 150,287 100,200 150,113 250,113" stroke-width="2" stroke="#0a0a0a" opacity=".8"/>
+<path d="M350 200h40M275 330l25 45M125 330l-25 45M50 200H10M125 70L100 25M275 70l25-45M300 200h-40M100 200h40" stroke-width="2" opacity=".5"/>
+</g>
+<g fill="#e11d2e"><circle cx="350" cy="200" r="6"/><circle cx="275" cy="330" r="6"/><circle cx="125" cy="330" r="6"/><circle cx="50" cy="200" r="6"/><circle cx="125" cy="70" r="6"/><circle cx="275" cy="70" r="6"/></g>
+<g fill="#0a0a0a"><circle cx="300" cy="200" r="5"/><circle cx="250" cy="287" r="5"/><circle cx="150" cy="287" r="5"/><circle cx="100" cy="200" r="5"/><circle cx="150" cy="113" r="5"/><circle cx="250" cy="113" r="5"/></g>
+<g transform="translate(140 150) scale(2)" color="#e11d2e"><ellipse cx="32" cy="41" rx="29" ry="8" fill="#e11d2e"/><path d="M15 38C15 20 23 12 32 12s17 8 17 26z" fill="#e11d2e"/><path d="M15 33h34" stroke="#ffffff" stroke-width="4"/><circle cx="32" cy="22" r="2.5" fill="#ffffff"/></g>
+</svg>
+</section>
+<div class="ticker" aria-hidden="true"><div><span>SOFTWARE</span><b>✦</b><span>AI ENGINEERING</span><b>✦</b><span>ROBOTICS</span><b>✦</b><span>IBADAN × LAGOS</span><b>✦</b><span>SOFTWARE</span><b>✦</b><span>AI ENGINEERING</span><b>✦</b><span>ROBOTICS</span><b>✦</b><span>IBADAN × LAGOS</span><b>✦</b><span>SOFTWARE</span><b>✦</b><span>AI ENGINEERING</span><b>✦</b><span>ROBOTICS</span><b>✦</b><span>IBADAN × LAGOS</span><b>✦</b></div></div>
+<h2 class="title">Three crafts. One crew.</h2>
+<div class="grid">
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="40" height="32" rx="5"/><path d="M18 18l-6 6 6 6M30 18l6 6-6 6M26 16l-4 16"/></svg><h3>Software</h3><p>Web apps, APIs and tools. From MERN projects to open source we can all use.</p></article>
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="12" r="4"/><circle cx="10" cy="36" r="4"/><circle cx="24" cy="24" r="5"/><circle cx="38" cy="12" r="4"/><circle cx="38" cy="36" r="4"/><path d="M14 13l6 8M14 35l6-8M28 21l6-7M28 27l6 7"/></svg><h3>AI engineering</h3><p>Models, agents and data work that solve problems we actually see around us.</p></article>
+<article class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="6"/><path d="M24 14V6"/><circle cx="24" cy="5" r="2"/><circle cx="17" cy="26" r="3"/><circle cx="31" cy="26" r="3"/><path d="M18 33h12M4 24v6M44 24v6"/></svg><h3>Robotics</h3><p>Hardware you can hold. Sensors, motors and code that moves things.</p></article>
+</div>
+<div class="cities">
+<svg viewBox="0 0 600 120" style="width:100%;height:auto" role="img" aria-label="Ibadan connected to Lagos">
+<path id="route" d="M90 70 C 230 0, 370 0, 510 70" fill="none" stroke="#e11d2e" stroke-width="2" stroke-dasharray="6 8"/>
+<circle cx="90" cy="70" r="10" fill="#fff"/><circle cx="510" cy="70" r="10" fill="#e11d2e"/>
+<circle r="5" fill="#ffffff"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#route"/></animateMotion></circle>
+<g fill="#ffffff" font-family="Instrument Sans,sans-serif" font-size="15" text-anchor="middle"><text x="90" y="102">Ibadan</text><text x="510" y="102">Lagos</text></g>
+</svg>
+<p>Two campuses. One group chat that never sleeps.</p>
+</div>
+</div>
 </main>
-<footer><div class="wrap"><span>© <span id="year"></span> Northline</span><span>Built with Node.js</span></div></footer>
+<footer><div class="wrap"><span>© <span id="year"></span> Hack Mafia · Ibadan × Lagos</span><span>Build together. Ship together.</span></div></footer>
 <script>
-const root=document.documentElement;
-const saved=localStorage.getItem('theme');
-if(saved)root.dataset.theme=saved;
-else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
-const themeBtn=document.getElementById('theme');
-const paint=()=>themeBtn.textContent=root.dataset.theme==='dark'?'☀':'☾';
-paint();
-themeBtn.addEventListener('click',()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  localStorage.setItem('theme',root.dataset.theme);paint();
-});
 const menu=document.getElementById('menu'),links=document.getElementById('links');
-menu.addEventListener('click',()=>{
-  const open=links.classList.toggle('open');
-  menu.setAttribute('aria-expanded',open);
-});
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 document.getElementById('year').textContent=new Date().getFullYear();
 
+
+const rv=[...document.querySelectorAll('.card,.title,.cities,.rules li,.split>div,form,.tags')];
+rv.forEach((el,i)=>{el.classList.add('js-r');el.style.transitionDelay=(i%4)*90+'ms'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+rv.forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
